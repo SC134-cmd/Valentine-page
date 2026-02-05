@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Quicksand', sans-serif;
+  position: relative;
+}
+
+/* Floating background emojis */
+.bg-emoji {
+  position: absolute;
+  font-size: 70px;
+  opacity: 0.5;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 65px 55px;
+  border-radius: 30px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+  width: 460px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1, p, .buttons {
+  transition: all 0.8s ease;
+}
+
+.name {
+  font-family: 'Pacifico', cursive;
+  font-size: 52px;
+  color: #ff4d6d;
+  margin-bottom: 12px;
+}
+
+.question {
+  font-size: 24px;
+  margin-bottom: 38px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.runaway {
+  position: absolute;
+}
+
+/* Heart shower */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 30px;
+  animation: fall 4s linear forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Background emojis -->
+<div class="bg-emoji" style="left:10vw; top:20vh;">🐧</div>
+<div class="bg-emoji" style="left:70vw; top:25vh;">🌻</div>
+<div class="bg-emoji" style="left:30vw; top:70vh;">🍫</div>
+<div class="bg-emoji" style="left:80vw; top:60vh;">😘</div>
+<div class="bg-emoji" style="left:50vw; top:10vh;">🥳</div>
+<div class="bg-emoji" style="left:20vw; top:50vh;">🐧</div>
+<div class="bg-emoji" style="left:60vw; top:80vh;">🌻</div>
+<div class="bg-emoji" style="left:40vw; top:30vh;">🍫</div>
+<div class="bg-emoji" style="left:75vw; top:15vh;">😘</div>
+<div class="bg-emoji" style="left:10vw; top:75vh;">🥳</div>
+
+<!-- Card -->
+<div class="card">
+  <h1 class="name" id="title">Shodipa</h1>
+  <p class="question" id="text">will you be my valentine? 💖</p>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" id="yesBtn">Yes 💕</button>
+    <button class="no" id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<script>
+const title = document.getElementById("title");
+const text = document.getElementById("text");
+const buttons = document.getElementById("buttons");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let stage = 1;
+
+yesBtn.onclick = () => { if(stage===1) showSuccess(); };
+noBtn.onclick = () => { if(stage===1) goStage2(); else if(stage===2) showSuccess(); };
+
+function goStage2(){
+  stage = 2;
+  title.classList.add("fade-out");
+  text.classList.add("fade-out");
+  buttons.classList.add("fade-out");
+  setTimeout(()=>{
+    title.textContent="😳 Wait…";
+    title.style.fontSize="40px";
+    text.innerHTML="Are you <strong>sure</strong> about that?";
+    yesBtn.textContent="Yes 😬";
+    noBtn.textContent="No 💘";
+    title.classList.remove("fade-out");
+    text.classList.remove("fade-out");
+    buttons.classList.remove("fade-out");
+    
+    // runaway logic
+    yesBtn.classList.add("runaway");
+    yesBtn.onclick=null;
+
+    function moveYesButton() {
+      const x=Math.random()*260-130;
+      const y=Math.random()*160-80;
+      yesBtn.style.transform=`translate(${x}px,${y}px)`;
+    }
+
+    // Mouse hover for desktop
+    yesBtn.addEventListener("mouseover", moveYesButton);
+
+    // Touch for mobile
+    yesBtn.addEventListener("touchstart", moveYesButton);
+    yesBtn.addEventListener("touchmove", moveYesButton);
+
+  },700);
+}
+
+function showSuccess(){
+  title.classList.add("fade-out");
+  text.classList.add("fade-out");
+  buttons.classList.add("fade-out");
+  setTimeout(()=>{
+    title.textContent="🥰 Congratulations 🥰";
+    title.style.fontSize="44px";
+    text.innerHTML=`<span style="font-size:26px;">Yayy cutiepiee can't wait to spend this week with you 😘💖</span>`;
+    buttons.innerHTML="";
+    title.classList.remove("fade-out");
+    text.classList.remove("fade-out");
+    heartShower();
+  },700);
+}
+
+function heartShower(){
+  for(let i=0;i<55;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.textContent="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=20+Math.random()*30+"px";
+    heart.style.animationDuration=3+Math.random()*2+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>

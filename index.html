@@ -108,6 +108,32 @@ button {
     opacity: 0;
   }
 }
+
+/* Responsive adjustments for mobile */
+@media (max-width: 480px) {
+  .card {
+    width: 90vw;
+    padding: 40px 25px;
+  }
+  
+  .name {
+    font-size: 36px;
+  }
+
+  .question {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  button {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+
+  .success-text {
+    font-size: 20px;
+  }
+}
 </style>
 </head>
 <body>
@@ -123,6 +149,13 @@ button {
 <div class="bg-emoji" style="left:40vw; top:30vh;">🍫</div>
 <div class="bg-emoji" style="left:75vw; top:15vh;">😘</div>
 <div class="bg-emoji" style="left:10vw; top:75vh;">🥳</div>
+<!-- New emojis for mobile -->
+<div class="bg-emoji" style="left:25vw; top:15vh;">🧸</div>
+<div class="bg-emoji" style="left:85vw; top:20vh;">🌹</div>
+<div class="bg-emoji" style="left:45vw; top:60vh;">🧸</div>
+<div class="bg-emoji" style="left:70vw; top:75vh;">🌹</div>
+<div class="bg-emoji" style="left:15vw; top:40vh;">🧸</div>
+<div class="bg-emoji" style="left:55vw; top:30vh;">🌹</div>
 
 <!-- Card -->
 <div class="card">
@@ -189,7 +222,7 @@ function showSuccess(){
   setTimeout(()=>{
     title.textContent="🥰 Congratulations 🥰";
     title.style.fontSize="44px";
-    text.innerHTML=`<span style="font-size:26px;">Yayy cutiepiee can't wait to spend this week with you 😘💖</span>`;
+    text.innerHTML=`<span class="success-text">Yayy cutiepiee can't wait to spend this week with you 😘💖</span>`;
     buttons.innerHTML="";
     title.classList.remove("fade-out");
     text.classList.remove("fade-out");
